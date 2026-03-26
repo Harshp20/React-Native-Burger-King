@@ -29,8 +29,10 @@ const useAuthStore = create<AuthState>((set) => ({
 			const user = await getCurrentUser();
 
 			if (!user) {
+				// NOTE: Logs will only appear on development mode, not on iPhone production build
 				handleError("User not found");
-				set({ isAuthenticated: false, user: null });
+
+				return set({ isAuthenticated: false, user: null });
 			}
 
 			set({ isAuthenticated: true, user: user as unknown as User });

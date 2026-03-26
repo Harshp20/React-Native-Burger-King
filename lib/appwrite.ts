@@ -1,13 +1,6 @@
 import type { CreateUserParams, SignInParams } from "@/type";
 import { handleError } from "@/utils/handleError";
-import {
-	Account,
-	Avatars,
-	Client,
-	Databases,
-	ID,
-	Query,
-} from "react-native-appwrite";
+import { Account, Client, Databases, ID, Query } from "react-native-appwrite";
 
 export const appwriteConfig = {
 	endpoint: process.env.EXPO_PUBLIC_APPWRITE_ENDPOINT,
@@ -26,7 +19,6 @@ client
 
 export const account = new Account(client);
 export const databases = new Databases(client);
-export const avatars = new Avatars(client);
 
 export async function createUser({ name, email, password }: CreateUserParams) {
 	try {
@@ -79,7 +71,7 @@ export async function getCurrentUser() {
 		const currentUser = await databases.listDocuments({
 			databaseId: appwriteConfig.databaseId!,
 			collectionId: appwriteConfig.userTableId!,
-			queries: [Query.equal("accountId", (await currentAccount).$id)],
+			queries: [Query.equal("accountId", currentAccount.$id)],
 		});
 
 		if (!currentUser) {
